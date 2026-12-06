@@ -161,6 +161,12 @@
       text-decoration: none;
     }
 
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
     .btn:active {
       transform: translateY(1px);
     }
@@ -323,6 +329,15 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .layout-sublabel {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     /* Photo Slots Controls (divider-separated rows inside Step 2 card — no nested cards) */
@@ -644,8 +659,9 @@
       .mobile-export-bar .btn {
         width: 100%;
         min-height: 44px;
-        padding: 10px 12px;
-        font-size: 14px;
+        padding: 10px 10px;
+        font-size: 13px;
+        white-space: nowrap;
       }
     }
 
@@ -1012,17 +1028,18 @@
         </h2>
         <div class="layout-grid" role="radiogroup" aria-label="รูปแบบการจัดวางภาพ">
           <!-- รูปแบบที่ 1 -->
-          <button type="button" class="layout-option active" data-layout="1" role="radio" aria-checked="true">
+          <button type="button" class="layout-option active" data-layout="1" role="radio" aria-checked="true" tabindex="0">
             <div class="layout-diagram">
               <div class="diagram-row">
                 <div class="diagram-cell"></div>
               </div>
             </div>
             <span class="layout-label">รูปแบบที่ 1</span>
+            <span class="layout-sublabel">1 ภาพ • 4:3</span>
           </button>
 
           <!-- รูปแบบที่ 2 -->
-          <button type="button" class="layout-option" data-layout="2" role="radio" aria-checked="false">
+          <button type="button" class="layout-option" data-layout="2" role="radio" aria-checked="false" tabindex="-1">
             <div class="layout-diagram">
               <div class="diagram-row">
                 <div class="diagram-cell"></div>
@@ -1030,10 +1047,11 @@
               </div>
             </div>
             <span class="layout-label">รูปแบบที่ 2</span>
+            <span class="layout-sublabel">2 ภาพ • 16:9</span>
           </button>
 
           <!-- รูปแบบที่ 3 -->
-          <button type="button" class="layout-option" data-layout="3" role="radio" aria-checked="false">
+          <button type="button" class="layout-option" data-layout="3" role="radio" aria-checked="false" tabindex="-1">
             <div class="layout-diagram" style="flex-direction: row;">
               <div class="diagram-cell" style="flex: 1;"></div>
               <div style="flex: 1; display: flex; flex-direction: column; gap: 3px;">
@@ -1042,10 +1060,12 @@
               </div>
             </div>
             <span class="layout-label">รูปแบบที่ 3</span>
+            <span class="layout-sublabel">3 ภาพ • 4:3</span>
           </button>
-          <button type="button" class="layout-option" data-layout="4" role="radio" aria-checked="false">
+          <button type="button" class="layout-option" data-layout="4" role="radio" aria-checked="false" tabindex="-1">
             <div class="layout-diagram"><div class="diagram-row"><div class="diagram-cell"></div></div><div style="height: 8px; background: #9d174f; border-radius: 2px;"></div></div>
             <span class="layout-label">รูปแบบที่ 4</span>
+            <span class="layout-sublabel">ภาพเต็ม • 16:9</span>
           </button>
         </div>
       </section>
@@ -1087,20 +1107,18 @@
           <textarea id="input-body" class="form-control" rows="4" placeholder="พิมพ์รายละเอียดผลการดำเนินงานเพื่อบรรยายใต้ภาพ..."></textarea>
         </div>
 
-        <div class="form-row-2">
-          <div class="form-group">
-            <label class="form-label" for="input-date">
-              <span>วันที่ (มุมขวาล่างของภาพ)</span>
-            </label>
-            <input type="text" id="input-date" class="form-control" placeholder="เช่น วันที่ 18 พฤศจิกายน 2569">
-          </div>
+        <div class="form-group">
+          <label class="form-label" for="input-date">
+            <span>วันที่ (มุมขวาล่างของภาพ)</span>
+          </label>
+          <input type="text" id="input-date" class="form-control" placeholder="เช่น วันที่ 18 พฤศจิกายน 2569">
+        </div>
 
-          <div class="form-group">
-            <label class="form-label" for="input-consent">
-              <span>ข้อความมุมซ้ายล่างของภาพ</span>
-            </label>
-            <input type="text" id="input-consent" class="form-control" value="*ได้รับการยินยอมให้เผยแพร่ประชาสัมพันธ์">
-          </div>
+        <div class="form-group">
+          <label class="form-label" for="input-consent">
+            <span>ข้อความมุมซ้ายล่างของภาพ</span>
+          </label>
+          <input type="text" id="input-consent" class="form-control" value="*ได้รับการยินยอมให้เผยแพร่ประชาสัมพันธ์">
         </div>
 
         <div class="form-group" style="margin-top: 12px;">
@@ -1137,7 +1155,7 @@
 
   <!-- Sticky Bottom Action Bar for Mobile & Tablet -->
   <div class="mobile-export-bar" aria-label="ปุ่มดูตัวอย่างและบันทึกภาพ">
-    <button type="button" class="btn btn-secondary" id="btn-mobile-preview">ดูภาพตัวอย่างขนาดจริง</button>
+    <button type="button" class="btn btn-secondary" id="btn-mobile-preview">ดูภาพตัวอย่าง</button>
     <button type="button" class="btn btn-primary" id="btn-mobile-export">บันทึกไฟล์ JPG</button>
   </div>
 
@@ -1148,7 +1166,7 @@
         <div>
           <h3 class="modal-title" id="modal-title">ตัวอย่างภาพพร้อมส่งออก (ไฟล์ JPG ขนาด 1522 × 1272 px)</h3>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-close-modal">ปิดหน้าต่าง</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-close-modal" style="white-space: nowrap; flex-shrink: 0;">ปิด</button>
       </div>
       <div class="modal-body">
         <div class="modal-warning" id="modal-warning" role="alert" hidden></div>
@@ -1256,6 +1274,9 @@
 
       function showNotice(message, type, actions, autoHideMs) {
         if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
+        const isAlert = type === 'warning' || type === 'error';
+        appNotice.setAttribute('role', isAlert ? 'alert' : 'status');
+        appNotice.setAttribute('aria-live', isAlert ? 'assertive' : 'polite');
         appNoticeText.textContent = message;
         appNoticeInner.className = 'app-notice-inner' + (type ? ' is-' + type : '');
         appNoticeActions.innerHTML = '';
@@ -1299,11 +1320,33 @@
         return rects.reduce((count, _, idx) => count + (state.slots[idx].img ? 0 : 1), 0);
       }
 
+      const btnClearText = document.getElementById('btn-clear-text');
+
+      function autoResizeTextarea(el) {
+        if (!el) return;
+        el.style.height = 'auto';
+        el.style.height = Math.max(el.scrollHeight + 2, el === inputHeadline ? 64 : 96) + 'px';
+      }
+
+      function updateClearButtonState() {
+        const hasText = Boolean(state.headline.trim() || state.body.trim() || state.dateText.trim());
+        btnClearText.disabled = !hasText;
+      }
+
       function loadImageFileToSlot(file, slotIdx) {
-        if (!file || !file.type || !file.type.startsWith('image/')) return;
+        if (!file || !file.type || !file.type.startsWith('image/')) {
+          showNotice('รองรับเฉพาะไฟล์รูปภาพ (JPG, PNG หรือ WebP) เท่านั้น', 'error', [], 5000);
+          return;
+        }
         const reader = new FileReader();
+        reader.onerror = function () {
+          showNotice('ไม่สามารถอ่านไฟล์รูปภาพนี้ได้ กรุณาลองเลือกไฟล์ใหม่อีกครั้ง', 'error', [], 6000);
+        };
         reader.onload = function (ev) {
           const img = new Image();
+          img.onerror = function () {
+            showNotice('ไม่สามารถเปิดไฟล์รูปภาพนี้ได้ (ไฟล์อาจเสียหายหรือไม่รองรับ)', 'error', [], 6000);
+          };
           img.onload = function () {
             const slot = state.slots[slotIdx];
             slot.img = img;
@@ -1424,6 +1467,13 @@
             btnRemove.className = 'btn btn-secondary btn-sm';
             btnRemove.textContent = 'ลบภาพ';
             btnRemove.addEventListener('click', () => {
+              const prevSlot = {
+                img: slot.img,
+                name: slot.name,
+                scale: slot.scale,
+                offsetX: slot.offsetX,
+                offsetY: slot.offsetY
+              };
               slot.img = null;
               slot.name = '';
               slot.scale = 1;
@@ -1431,6 +1481,18 @@
               slot.offsetY = 0;
               renderSlotControls();
               drawCanvas(false);
+              showNotice('ลบภาพใน' + rect.label + 'แล้ว', '', [
+                {
+                  label: 'เลิกทำ (Undo)',
+                  primary: true,
+                  onClick: () => {
+                    Object.assign(slot, prevSlot);
+                    renderSlotControls();
+                    drawCanvas(false);
+                    hideNotice();
+                  }
+                }
+              ], 10000);
             });
             actions.appendChild(btnRemove);
           }
@@ -1560,7 +1622,7 @@
         if (slot.img) drawImageCover(ctx, slot.img, rect, slot.scale, slot.offsetX, slot.offsetY);
         else if (!isExport) {
           ctx.save(); ctx.strokeStyle = '#6bb8d6'; ctx.lineWidth = 4; ctx.setLineDash([12, 9]);
-          ctx.strokeRect(18, 18, 1884, 976); ctx.setLineDash([]);
+          ctx.strokeRect(20, 20, 1880, 944); ctx.setLineDash([]);
           ctx.fillStyle = '#1b5a75'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.font = '600 34px "Prompt", "Sarabun", sans-serif';
           ctx.fillText('คลิกเพื่ออัปโหลดภาพพื้นหลัง', 960, 460); ctx.restore();
@@ -2087,15 +2149,30 @@
           const active = Number(b.getAttribute('data-layout')) === selected;
           b.classList.toggle('active', active);
           b.setAttribute('aria-checked', active ? 'true' : 'false');
+          b.setAttribute('tabindex', active ? '0' : '-1');
         });
         renderSlotControls();
         drawCanvas(false);
         if (!skipSave) saveDraft();
       }
 
-      layoutButtons.forEach((btn) => {
+      layoutButtons.forEach((btn, idx) => {
         btn.addEventListener('click', () => {
           applyLayout(Number(btn.getAttribute('data-layout')), false);
+        });
+        btn.addEventListener('keydown', (evt) => {
+          let nextIdx = -1;
+          if (evt.key === 'ArrowRight' || evt.key === 'ArrowDown') {
+            nextIdx = (idx + 1) % layoutButtons.length;
+          } else if (evt.key === 'ArrowLeft' || evt.key === 'ArrowUp') {
+            nextIdx = (idx - 1 + layoutButtons.length) % layoutButtons.length;
+          }
+          if (nextIdx !== -1) {
+            evt.preventDefault();
+            const nextBtn = layoutButtons[nextIdx];
+            applyLayout(Number(nextBtn.getAttribute('data-layout')), false);
+            nextBtn.focus();
+          }
         });
       });
 
@@ -2206,18 +2283,23 @@
       // Text inputs live update + auto-save draft
       inputHeadline.addEventListener('input', () => {
         state.headline = inputHeadline.value;
+        autoResizeTextarea(inputHeadline);
+        updateClearButtonState();
         saveDraft();
         drawCanvas(false);
       });
 
       inputBody.addEventListener('input', () => {
         state.body = inputBody.value;
+        autoResizeTextarea(inputBody);
+        updateClearButtonState();
         saveDraft();
         drawCanvas(false);
       });
 
       inputDate.addEventListener('input', () => {
         state.dateText = inputDate.value;
+        updateClearButtonState();
         saveDraft();
         drawCanvas(false);
       });
@@ -2250,13 +2332,16 @@
         state.body = inputBody.value;
         state.dateText = inputDate.value;
         state.consentText = inputConsent.value;
+        autoResizeTextarea(inputHeadline);
+        autoResizeTextarea(inputBody);
+        updateClearButtonState();
         hideNotice();
         saveDraft();
         drawCanvas(false);
       });
 
       // Clear caption and date fields safely (preserves consent notice + offers Undo)
-      document.getElementById('btn-clear-text').addEventListener('click', () => {
+      btnClearText.addEventListener('click', () => {
         const prev = {
           headline: state.headline,
           body: state.body,
@@ -2275,6 +2360,9 @@
         state.body = '';
         state.dateText = '';
         state.consentText = inputConsent.value;
+        autoResizeTextarea(inputHeadline);
+        autoResizeTextarea(inputBody);
+        updateClearButtonState();
         saveDraft();
         drawCanvas(false);
 
@@ -2292,6 +2380,9 @@
                 state.body = prev.body;
                 state.dateText = prev.dateText;
                 state.consentText = prev.consentText;
+                autoResizeTextarea(inputHeadline);
+                autoResizeTextarea(inputBody);
+                updateClearButtonState();
                 saveDraft();
                 drawCanvas(false);
                 hideNotice();
@@ -2469,9 +2560,15 @@
           }
           if ([1, 2, 3, 4].includes(draft.layout)) {
             applyLayout(draft.layout, true);
+            autoResizeTextarea(inputHeadline);
+            autoResizeTextarea(inputBody);
+            updateClearButtonState();
             return;
           }
         } catch (e) { /* Ignore corrupted draft */ }
+        autoResizeTextarea(inputHeadline);
+        autoResizeTextarea(inputBody);
+        updateClearButtonState();
         renderSlotControls();
         drawCanvas(false);
       }
