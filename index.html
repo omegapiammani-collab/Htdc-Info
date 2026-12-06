@@ -339,6 +339,31 @@
       background: var(--diagram-cell-active);
     }
 
+    .layout-diagram.diagram-l2 {
+      padding: 2px;
+      gap: 2px;
+      background: var(--stage-frame-bg);
+    }
+
+    .diagram-l2-head {
+      height: 17%;
+      background: var(--border);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .diagram-l2-cap {
+      height: 22%;
+      background: var(--border);
+      border-bottom: 3px solid var(--surface);
+      border-radius: 0 0 2px 2px;
+    }
+
+    .diagram-l4-footer {
+      height: 8px;
+      background: var(--brand-deep);
+      border-radius: 2px;
+    }
+
     .layout-label {
       font-size: 12px;
       font-weight: 600;
@@ -1105,11 +1130,13 @@
 
           <!-- รูปแบบที่ 2 -->
           <button type="button" class="layout-option" data-layout="2" role="radio" aria-checked="false" tabindex="-1">
-            <div class="layout-diagram">
-              <div class="diagram-row">
+            <div class="layout-diagram diagram-l2">
+              <div class="diagram-l2-head"></div>
+              <div class="diagram-row" style="gap: 2px;">
                 <div class="diagram-cell"></div>
                 <div class="diagram-cell"></div>
               </div>
+              <div class="diagram-l2-cap"></div>
             </div>
             <span class="layout-label">รูปแบบที่ 2</span>
             <span class="layout-sublabel">2 ภาพ • 16:9</span>
@@ -1128,7 +1155,7 @@
             <span class="layout-sublabel">3 ภาพ • 4:3</span>
           </button>
           <button type="button" class="layout-option" data-layout="4" role="radio" aria-checked="false" tabindex="-1">
-            <div class="layout-diagram"><div class="diagram-row"><div class="diagram-cell"></div></div><div style="height: 8px; background: #9d174f; border-radius: 2px;"></div></div>
+            <div class="layout-diagram"><div class="diagram-row"><div class="diagram-cell"></div></div><div class="diagram-l4-footer"></div></div>
             <span class="layout-label">รูปแบบที่ 4</span>
             <span class="layout-sublabel">ภาพเต็ม • 16:9</span>
           </button>
