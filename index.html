@@ -339,10 +339,23 @@
       background: var(--diagram-cell-active);
     }
 
-    .layout-diagram.diagram-l2 {
+    .layout-diagram.diagram-framed {
       padding: 2px;
       gap: 2px;
       background: var(--stage-frame-bg);
+    }
+
+    .diagram-head-13 {
+      height: 15%;
+      background: var(--border);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .diagram-cap-13 {
+      height: 18%;
+      background: var(--border);
+      border-bottom: 3px solid var(--diagram-cell-active);
+      border-radius: 0 0 2px 2px;
     }
 
     .diagram-l2-head {
@@ -358,10 +371,37 @@
       border-radius: 0 0 2px 2px;
     }
 
-    .diagram-l4-footer {
-      height: 8px;
-      background: var(--brand-deep);
+    .diagram-l4-photo {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3px 4px;
+    }
+
+    .diagram-l4-photo::before {
+      content: "";
+      display: block;
+      width: 58%;
+      height: 3px;
       border-radius: 2px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .diagram-l4-photo::after {
+      content: "";
+      display: block;
+      width: 72%;
+      height: 3px;
+      margin: 0 auto;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .diagram-l4-footer {
+      height: 13%;
+      background: var(--brand);
+      border-radius: 0 0 2px 2px;
     }
 
     .layout-label {
@@ -1119,10 +1159,12 @@
         <div class="layout-grid" role="radiogroup" aria-label="รูปแบบการจัดวางภาพ">
           <!-- รูปแบบที่ 1 -->
           <button type="button" class="layout-option active" data-layout="1" role="radio" aria-checked="true" tabindex="0">
-            <div class="layout-diagram">
+            <div class="layout-diagram diagram-framed">
+              <div class="diagram-head-13"></div>
               <div class="diagram-row">
                 <div class="diagram-cell"></div>
               </div>
+              <div class="diagram-cap-13"></div>
             </div>
             <span class="layout-label">รูปแบบที่ 1</span>
             <span class="layout-sublabel">1 ภาพ • 4:3</span>
@@ -1130,7 +1172,7 @@
 
           <!-- รูปแบบที่ 2 -->
           <button type="button" class="layout-option" data-layout="2" role="radio" aria-checked="false" tabindex="-1">
-            <div class="layout-diagram diagram-l2">
+            <div class="layout-diagram diagram-framed">
               <div class="diagram-l2-head"></div>
               <div class="diagram-row" style="gap: 2px;">
                 <div class="diagram-cell"></div>
@@ -1144,18 +1186,29 @@
 
           <!-- รูปแบบที่ 3 -->
           <button type="button" class="layout-option" data-layout="3" role="radio" aria-checked="false" tabindex="-1">
-            <div class="layout-diagram" style="flex-direction: row;">
-              <div class="diagram-cell" style="flex: 1;"></div>
-              <div style="flex: 1; display: flex; flex-direction: column; gap: 3px;">
-                <div class="diagram-cell"></div>
-                <div class="diagram-cell"></div>
+            <div class="layout-diagram diagram-framed">
+              <div class="diagram-head-13"></div>
+              <div class="diagram-row" style="gap: 2px;">
+                <div class="diagram-cell" style="flex: 1;"></div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+                  <div class="diagram-cell"></div>
+                  <div class="diagram-cell"></div>
+                </div>
               </div>
+              <div class="diagram-cap-13"></div>
             </div>
             <span class="layout-label">รูปแบบที่ 3</span>
             <span class="layout-sublabel">3 ภาพ • 4:3</span>
           </button>
+
+          <!-- รูปแบบที่ 4 -->
           <button type="button" class="layout-option" data-layout="4" role="radio" aria-checked="false" tabindex="-1">
-            <div class="layout-diagram"><div class="diagram-row"><div class="diagram-cell"></div></div><div class="diagram-l4-footer"></div></div>
+            <div class="layout-diagram diagram-framed">
+              <div class="diagram-row">
+                <div class="diagram-cell diagram-l4-photo"></div>
+              </div>
+              <div class="diagram-l4-footer"></div>
+            </div>
             <span class="layout-label">รูปแบบที่ 4</span>
             <span class="layout-sublabel">ภาพเต็ม • 16:9</span>
           </button>
@@ -1888,7 +1941,7 @@
             drawImageCover(ctx, slot.img, rect, slot.scale, slot.offsetX, slot.offsetY);
           } else {
             ctx.save();
-            ctx.fillStyle = isExport ? '#f3e8ed' : '#d8eff8';
+            ctx.fillStyle = '#d8eff8';
             ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
             if (!isExport) {
               ctx.strokeStyle = '#6bb8d6';
@@ -2072,7 +2125,7 @@
           } else {
             // Friendly empty slot placeholder matching attachment 2 sky-blue diagram
             ctx.save();
-            ctx.fillStyle = isExport ? '#f3e8ed' : '#d8eff8';
+            ctx.fillStyle = '#d8eff8';
             ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
 
             if (!isExport) {
