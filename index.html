@@ -16,14 +16,28 @@
       --border-strong: #d9bfc9;
       --ink: #181926;
       --muted: #665e68;
+      --placeholder: #746a70;
       --brand: #c81e68;
       --brand-hover: #a91556;
+      --brand-deep: #9d174f;
       --brand-soft: #fceef4;
+      --brand-soft-hover: #f8dce8;
       --brand-ink: #ffffff;
+      --selection-bg: #f7ccdf;
+      --selection-ink: #351321;
       --accent: #191d3a;
+      --diagram-cell: #dfb6c9;
+      --diagram-cell-active: #c86291;
+      --stage-bg: #eee7ea;
+      --stage-frame-bg: #fdf2f5;
+      --modal-stage-bg: #23242c;
+      --modal-tip-ink: #e2dee5;
       --warn-bg: #fff8e6;
       --warn-border: #f0c96b;
       --warn-ink: #6e4b00;
+      --error-bg: #fff1f4;
+      --error-border: #e598b3;
+      --error-ink: #8c1242;
       --radius: 12px;
       --radius-sm: 8px;
       --shadow: 0 4px 18px rgba(51, 25, 38, 0.045);
@@ -41,8 +55,8 @@
     }
 
     ::selection {
-      background: #f7ccdf;
-      color: #351321;
+      background: var(--selection-bg);
+      color: var(--selection-ink);
     }
 
     html {
@@ -109,7 +123,7 @@
       border-radius: 6px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #fdf2f5;
+      background: var(--stage-frame-bg);
       flex-shrink: 0;
     }
 
@@ -300,7 +314,7 @@
     .layout-diagram {
       width: 100%;
       aspect-ratio: 15 / 10;
-      background: #ffffff;
+      background: var(--surface);
       border-radius: 4px;
       padding: 4px;
       display: flex;
@@ -317,12 +331,12 @@
 
     .diagram-cell {
       flex: 1;
-      background: #dfb6c9;
+      background: var(--diagram-cell);
       border-radius: 2px;
     }
 
     .layout-option.active .diagram-cell {
-      background: #c86291;
+      background: var(--diagram-cell-active);
     }
 
     .layout-label {
@@ -410,6 +424,49 @@
       color: var(--muted);
     }
 
+    .slot-nudge {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-top: 4px;
+    }
+
+    .nudge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nudge-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 30px;
+      min-height: 30px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nudge-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--brand);
+    }
+
+    .nudge-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
     input[type="range"] {
       width: 100%;
       accent-color: var(--brand);
@@ -454,7 +511,7 @@
     }
 
     .form-control::placeholder {
-      color: #746a70;
+      color: var(--placeholder);
       opacity: 1;
     }
 
@@ -510,7 +567,7 @@
 
     .canvas-stage {
       width: 100%;
-      background: #eee7ea;
+      background: var(--stage-bg);
       border-radius: var(--radius-sm);
       padding: 16px;
       border: 1px solid var(--border);
@@ -527,7 +584,7 @@
       box-shadow: 0 8px 24px rgba(24, 25, 38, 0.14);
       border-radius: 4px;
       overflow: hidden;
-      background: #fdf2f5;
+      background: var(--stage-frame-bg);
       transition: outline-color 0.15s ease;
     }
 
@@ -542,6 +599,11 @@
       display: block;
       cursor: pointer;
       touch-action: none;
+    }
+
+    #editor-canvas:focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: -3px;
     }
 
     .stage-helper-bar {
@@ -572,7 +634,7 @@
       padding: 8px 14px;
       border-radius: 999px;
       background: var(--brand-soft);
-      color: #9d174f;
+      color: var(--brand-deep);
       font-size: 13px;
       font-weight: 600;
       margin: 0 0 12px;
@@ -580,7 +642,7 @@
     }
 
     .preview-link:hover {
-      background: #f8dce8;
+      background: var(--brand-soft-hover);
     }
 
     @media (min-width: 1024px) {
@@ -622,9 +684,9 @@
     }
 
     .app-notice-inner.is-error {
-      background: #fff1f4;
-      border-color: #e598b3;
-      color: #8c1242;
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-ink);
     }
 
     .app-notice-actions {
@@ -686,7 +748,7 @@
     .modal-tips-list {
       margin: 0;
       padding-left: 18px;
-      color: #e2dee5;
+      color: var(--modal-tip-ink);
       font-size: 13px;
       line-height: 1.55;
       text-align: left;
@@ -743,7 +805,7 @@
     .modal-body {
       padding: var(--space-4) var(--space-6);
       overflow-y: auto;
-      background: #23242c;
+      background: var(--modal-stage-bg);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -762,7 +824,7 @@
     }
 
     .modal-caption-tip {
-      color: #e2dee5;
+      color: var(--modal-tip-ink);
       font-size: 13px;
       text-align: center;
       margin: 0;
@@ -980,9 +1042,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn:active {
+        transform: none;
       }
     }
 
@@ -1144,7 +1209,7 @@
 
       <div class="canvas-stage">
         <div class="canvas-wrapper">
-          <canvas id="editor-canvas" width="1522" height="1272" aria-label="พื้นที่แสดงตัวอย่างภาพนำเสนอผลการดำเนินงาน"></canvas>
+          <canvas id="editor-canvas" width="1522" height="1272" tabindex="0" aria-label="พื้นที่แสดงตัวอย่างภาพนำเสนอผลการดำเนินงาน (ใช้ปุ่มลูกศรเพื่อเลื่อนตำแหน่งภาพเมื่อโฟกัส)"></canvas>
         </div>
         <div class="stage-helper-bar">
           <span>คำแนะนำ: คลิกหรือลากไฟล์รูปมาวางในช่องว่างเพื่ออัปโหลด และคลิกลากบนรูปภาพเพื่อเลื่อนจัดตำแหน่ง</span>
@@ -1222,10 +1287,10 @@
 
       // DOM elements
       const spriteImg = document.getElementById('brand-sprite-img');
-      const overlayAssets = ['ministry.png', 'welfare.png', 'facebook.png', 'home.png', 'phone.png'].map((name) => {
+      const overlayAssetNames = ['ministry.png', 'welfare.png', 'facebook.png', 'home.png', 'phone.png'];
+      const overlayAssets = overlayAssetNames.map(() => {
         const image = new Image();
         image.onload = () => { if (state.layout === 4) drawCanvas(false); };
-        image.src = 'assets/layout4/' + name;
         return image;
       });
       const headerLogos = ['ministry.png', 'welfare.png'].map((name) => {
@@ -1242,7 +1307,20 @@
       });
       const layout2Bg = new Image();
       layout2Bg.onload = () => { if (state.layout === 2) drawCanvas(false); };
-      layout2Bg.src = 'assets/layout2/background.jpg';
+
+      // Lazy-load Layout 2 and Layout 4 assets only when those layouts are selected
+      function ensureLayoutAssets(layoutNum) {
+        if (layoutNum === 2 && !layout2Bg.getAttribute('src')) {
+          layout2Bg.src = 'assets/layout2/background.jpg';
+        }
+        if (layoutNum === 4) {
+          overlayAssets.forEach((img, idx) => {
+            if (!img.getAttribute('src')) {
+              img.src = 'assets/layout4/' + overlayAssetNames[idx];
+            }
+          });
+        }
+      }
       const canvas = document.getElementById('editor-canvas');
       const ctx = canvas.getContext('2d');
       const slotsContainer = document.getElementById('slots-container');
@@ -1526,6 +1604,35 @@
             adjustRow.appendChild(zoomLbl);
             adjustRow.appendChild(zoomSlider);
             adjustRow.appendChild(zoomVal);
+
+            // Keyboard-accessible pan/nudge controls
+            const nudgeRow = document.createElement('div');
+            nudgeRow.className = 'slot-nudge';
+            const nudgeLbl = document.createElement('span');
+            nudgeLbl.textContent = 'ขยับตำแหน่งภาพ:';
+            const nudgeGroup = document.createElement('div');
+            nudgeGroup.className = 'nudge-group';
+            [
+              { text: '←', label: 'เลื่อน' + rect.label + 'ไปทางซ้าย', dx: -30, dy: 0 },
+              { text: '↑', label: 'เลื่อน' + rect.label + 'ขึ้นด้านบน', dx: 0, dy: -30 },
+              { text: '↓', label: 'เลื่อน' + rect.label + 'ลงด้านล่าง', dx: 0, dy: 30 },
+              { text: '→', label: 'เลื่อน' + rect.label + 'ไปทางขวา', dx: 30, dy: 0 }
+            ].forEach(({ text, label, dx, dy }) => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'nudge-btn';
+              b.textContent = text;
+              b.setAttribute('aria-label', label);
+              b.addEventListener('click', () => {
+                slot.offsetX += dx;
+                slot.offsetY += dy;
+                drawCanvas(false);
+              });
+              nudgeGroup.appendChild(b);
+            });
+            nudgeRow.appendChild(nudgeLbl);
+            nudgeRow.appendChild(nudgeGroup);
+            adjustRow.appendChild(nudgeRow);
             item.appendChild(adjustRow);
           }
 
@@ -2135,6 +2242,7 @@
       function applyLayout(selected, skipSave) {
         state.fontPoints[state.layout === 4 ? 'overlay' : 'normal'] = Number(inputFontsize.value);
         state.layout = selected;
+        ensureLayoutAssets(selected);
         CANVAS_W = (selected === 2 || selected === 4) ? 1920 : 1522;
         CANVAS_H = (selected === 2 || selected === 4) ? 1080 : 1272;
         canvas.width = CANVAS_W;
@@ -2278,6 +2386,24 @@
       canvas.addEventListener('pointercancel', () => {
         dragState = null;
         canvas.style.cursor = 'default';
+      });
+
+      // Keyboard arrow nudging when canvas is focused
+      canvas.addEventListener('keydown', (evt) => {
+        const step = evt.shiftKey ? 60 : 24;
+        let dx = 0, dy = 0;
+        if (evt.key === 'ArrowLeft') dx = -step;
+        else if (evt.key === 'ArrowRight') dx = step;
+        else if (evt.key === 'ArrowUp') dy = -step;
+        else if (evt.key === 'ArrowDown') dy = step;
+        else return;
+        const rects = getSlotRects(state.layout);
+        const activeIdx = rects.findIndex((_, idx) => Boolean(state.slots[idx].img));
+        if (activeIdx === -1) return;
+        evt.preventDefault();
+        state.slots[activeIdx].offsetX += dx;
+        state.slots[activeIdx].offsetY += dy;
+        drawCanvas(false);
       });
 
       // Text inputs live update + auto-save draft
