@@ -508,8 +508,8 @@
       font: inherit;
       font-size: 13px;
       font-weight: 600;
-      min-width: 30px;
-      min-height: 30px;
+      min-width: 34px;
+      min-height: 34px;
       padding: 2px 6px;
       border-radius: 6px;
       border: 1px solid var(--border-strong);
@@ -519,7 +519,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.12s ease, border-color 0.12s ease;
     }
 
     .nudge-btn:hover {
@@ -1677,6 +1680,7 @@
 
             zoomSlider.addEventListener('input', () => {
               slot.scale = Number(zoomSlider.value) / 100;
+              clampSlotOffset(slot, rect);
               zoomVal.textContent = zoomSlider.value + '%';
               drawCanvas(false);
             });
@@ -1685,7 +1689,7 @@
             adjustRow.appendChild(zoomSlider);
             adjustRow.appendChild(zoomVal);
 
-            // Keyboard-accessible pan/nudge controls
+            // Instant + press-and-hold pan/nudge controls (with clamped offsets)
             const nudgeRow = document.createElement('div');
             nudgeRow.className = 'slot-nudge';
             const nudgeLbl = document.createElement('span');
@@ -1693,21 +1697,68 @@
             const nudgeGroup = document.createElement('div');
             nudgeGroup.className = 'nudge-group';
             [
-              { text: '←', label: 'เลื่อน' + rect.label + 'ไปทางซ้าย', dx: -30, dy: 0 },
-              { text: '↑', label: 'เลื่อน' + rect.label + 'ขึ้นด้านบน', dx: 0, dy: -30 },
-              { text: '↓', label: 'เลื่อน' + rect.label + 'ลงด้านล่าง', dx: 0, dy: 30 },
-              { text: '→', label: 'เลื่อน' + rect.label + 'ไปทางขวา', dx: 30, dy: 0 }
+              { text: '←', label: 'เลื่อน' + rect.label + 'ไปทางซ้าย', dx: -1, dy: 0 },
+              { text: '↑', label: 'เลื่อน' + rect.label + 'ขึ้นด้านบน', dx: 0, dy: -1 },
+              { text: '↓', label: 'เลื่อน' + rect.label + 'ลงด้านล่าง', dx: 0, dy: 1 },
+              { text: '→', label: 'เลื่อน' + rect.label + 'ไปทางขวา', dx: 1, dy: 0 }
             ].forEach(({ text, label, dx, dy }) => {
               const b = document.createElement('button');
               b.type = 'button';
               b.className = 'nudge-btn';
               b.textContent = text;
               b.setAttribute('aria-label', label);
-              b.addEventListener('click', () => {
-                slot.offsetX += dx;
-                slot.offsetY += dy;
-                drawCanvas(false);
+
+              const stepPx = 60;
+              const speedPxPerSec = 600;
+              let holdTimer = null;
+              let rafId = null;
+              let lastTs = 0;
+              let handledByPointer = false;
+
+              function nudgeBy(amountX, amountY) {
+                const prevX = slot.offsetX;
+                const prevY = slot.offsetY;
+                slot.offsetX += amountX;
+                slot.offsetY += amountY;
+                clampSlotOffset(slot, rect);
+                if (slot.offsetX !== prevX || slot.offsetY !== prevY) {
+                  drawCanvas(false);
+                }
+              }
+
+              function stopHold() {
+                if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+                if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+                lastTs = 0;
+              }
+
+              function holdFrame(ts) {
+                if (!lastTs) lastTs = ts;
+                const dt = Math.min((ts - lastTs) / 1000, 0.05);
+                lastTs = ts;
+                nudgeBy(dx * speedPxPerSec * dt, dy * speedPxPerSec * dt);
+                rafId = requestAnimationFrame(holdFrame);
+              }
+
+              b.addEventListener('pointerdown', (evt) => {
+                if (evt.button !== 0 && evt.pointerType === 'mouse') return;
+                handledByPointer = true;
+                nudgeBy(dx * stepPx, dy * stepPx);
+                stopHold();
+                holdTimer = setTimeout(() => {
+                  lastTs = 0;
+                  rafId = requestAnimationFrame(holdFrame);
+                }, 160);
               });
+              b.addEventListener('pointerup', stopHold);
+              b.addEventListener('pointerleave', stopHold);
+              b.addEventListener('pointercancel', stopHold);
+              b.addEventListener('blur', stopHold);
+              b.addEventListener('click', () => {
+                if (handledByPointer) { handledByPointer = false; return; }
+                nudgeBy(dx * stepPx, dy * stepPx);
+              });
+
               nudgeGroup.appendChild(b);
             });
             nudgeRow.appendChild(nudgeLbl);
@@ -1718,6 +1769,19 @@
 
           slotsContainer.appendChild(item);
         });
+      }
+
+      // Keep slot pan offsets within valid cover-fit bounds (prevents edge dead-zone lag)
+      function clampSlotOffset(slot, rect) {
+        if (!slot || !slot.img || !rect) return;
+        const imgRatio = slot.img.naturalWidth / slot.img.naturalHeight;
+        const rectRatio = rect.w / rect.h;
+        const baseW = imgRatio > rectRatio ? rect.h * imgRatio : rect.w;
+        const baseH = imgRatio > rectRatio ? rect.h : rect.w / imgRatio;
+        const maxPanX = Math.max(0, (baseW * slot.scale - rect.w) / 2);
+        const maxPanY = Math.max(0, (baseH * slot.scale - rect.h) / 2);
+        slot.offsetX = Math.max(-maxPanX, Math.min(maxPanX, slot.offsetX));
+        slot.offsetY = Math.max(-maxPanY, Math.min(maxPanY, slot.offsetY));
       }
 
       // Draw image with cover-fit + pan/zoom inside a rectangle
@@ -2454,6 +2518,7 @@
         const slot = state.slots[dragState.slotIdx];
         slot.offsetX = dragState.origOffsetX + (pt.x - dragState.startX);
         slot.offsetY = dragState.origOffsetY + (pt.y - dragState.startY);
+        clampSlotOffset(slot, getSlotRects(state.layout)[dragState.slotIdx]);
         drawCanvas(false);
       });
 
@@ -2483,6 +2548,7 @@
         evt.preventDefault();
         state.slots[activeIdx].offsetX += dx;
         state.slots[activeIdx].offsetY += dy;
+        clampSlotOffset(state.slots[activeIdx], rects[activeIdx]);
         drawCanvas(false);
       });
 
