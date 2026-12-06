@@ -9,10 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f7f4f6;
+      --bg: #f6f2f4;
       --surface: #ffffff;
       --surface-soft: #fdf8fa;
-      --border: #eadce2;
+      --border: #e8dce1;
       --border-strong: #d9bfc9;
       --ink: #181926;
       --muted: #665e68;
@@ -21,9 +21,12 @@
       --brand-soft: #fceef4;
       --brand-ink: #ffffff;
       --accent: #191d3a;
+      --warn-bg: #fff8e6;
+      --warn-border: #f0c96b;
+      --warn-ink: #6e4b00;
       --radius: 12px;
       --radius-sm: 8px;
-      --shadow: 0 2px 8px rgba(24, 25, 38, 0.06), 0 1px 2px rgba(24, 25, 38, 0.04);
+      --shadow: 0 4px 18px rgba(51, 25, 38, 0.045);
       --space-1: 4px;
       --space-2: 8px;
       --space-3: 12px;
@@ -37,6 +40,15 @@
       box-sizing: border-box;
     }
 
+    ::selection {
+      background: #f7ccdf;
+      color: #351321;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     html,
     body {
       max-width: 100%;
@@ -46,10 +58,11 @@
     body {
       margin: 0;
       font-family: var(--font);
-      font-size: 16px;
+      font-size: 14px;
       color: var(--ink);
       background: var(--bg);
       line-height: 1.5;
+      caret-color: var(--brand);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -67,6 +80,7 @@
     .app-header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(55, 28, 42, 0.04);
       padding: var(--space-3) var(--space-6);
       position: sticky;
       top: 0;
@@ -107,15 +121,19 @@
 
     .app-title {
       margin: 0;
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 22px;
+      font-weight: 700;
       color: var(--ink);
+      line-height: 1.3;
+      text-wrap: balance;
     }
 
     .app-subtitle {
-      margin: 0;
+      margin: 2px 0 0;
       font-size: 13px;
       color: var(--muted);
+      line-height: 1.45;
+      text-wrap: balance;
     }
 
     .header-actions {
@@ -200,7 +218,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: var(--space-4);
+      padding: 20px;
     }
 
     .controls-stack {
@@ -211,8 +229,10 @@
 
     .section-title {
       margin: 0 0 var(--space-3) 0;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
+      line-height: 1.45;
+      text-wrap: balance;
       color: var(--ink);
       display: flex;
       align-items: center;
@@ -224,14 +244,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: var(--brand-soft);
       color: var(--brand);
       font-size: 12px;
       font-weight: 700;
-      margin-right: 6px;
+      margin-right: 9px;
+      flex-shrink: 0;
     }
 
     /* Layout Picker Grid (Matches รูปแบบ 1-3.jpg) */
@@ -245,13 +266,19 @@
       background: var(--surface-soft);
       border: 2px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: var(--space-2);
+      padding: 10px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .layout-option:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 3px;
     }
 
     .layout-option:hover {
@@ -284,8 +311,12 @@
 
     .diagram-cell {
       flex: 1;
-      background: #92d4ec;
+      background: #dfb6c9;
       border-radius: 2px;
+    }
+
+    .layout-option.active .diagram-cell {
+      background: #c86291;
     }
 
     .layout-label {
@@ -294,23 +325,39 @@
       color: var(--ink);
     }
 
-    /* Photo Slots Controls */
+    /* Photo Slots Controls (divider-separated rows inside Step 2 card — no nested cards) */
     .slots-list {
       display: flex;
       flex-direction: column;
-      gap: var(--space-3);
     }
 
     .slot-item {
-      border: 1px solid var(--border);
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    .slot-item:first-child {
+      padding-top: 2px;
+    }
+
+    .slot-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 2px;
+    }
+
+    .slot-item.is-dragover {
+      background: var(--brand-soft);
+      outline: 2px dashed var(--brand);
+      outline-offset: -2px;
       border-radius: var(--radius-sm);
-      padding: var(--space-3);
-      background: var(--surface-soft);
+      padding-left: 8px;
+      padding-right: 8px;
     }
 
     .slot-item-header {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: var(--space-2);
       margin-bottom: var(--space-2);
@@ -325,6 +372,8 @@
     .slot-status {
       font-size: 12px;
       color: var(--muted);
+      overflow-wrap: anywhere;
+      text-align: right;
     }
 
     .slot-actions {
@@ -389,6 +438,11 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
+    .form-control::placeholder {
+      color: #746a70;
+      opacity: 1;
+    }
+
     .form-control:focus {
       outline: none;
       border-color: var(--brand);
@@ -410,12 +464,13 @@
     /* Live Canvas Preview Area */
     .preview-panel {
       position: static;
+      scroll-margin-top: 90px;
     }
 
     @media (min-width: 1024px) {
       .preview-panel {
         position: sticky;
-        top: 76px;
+        top: 82px;
       }
     }
 
@@ -424,7 +479,7 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--space-3);
-      margin-bottom: var(--space-3);
+      margin-bottom: var(--space-4);
       flex-wrap: wrap;
     }
 
@@ -435,13 +490,14 @@
       padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
     }
 
     .canvas-stage {
       width: 100%;
-      background: #e9e2e6;
+      background: #eee7ea;
       border-radius: var(--radius-sm);
-      padding: var(--space-3);
+      padding: 16px;
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -457,6 +513,12 @@
       border-radius: 4px;
       overflow: hidden;
       background: #fdf2f5;
+      transition: outline-color 0.15s ease;
+    }
+
+    .canvas-wrapper.is-dragover {
+      outline: 3px dashed var(--brand);
+      outline-offset: 4px;
     }
 
     #editor-canvas {
@@ -475,8 +537,148 @@
       justify-content: space-between;
       gap: var(--space-3);
       font-size: 13px;
+      line-height: 1.6;
       color: var(--muted);
       flex-wrap: wrap;
+    }
+
+    .caption-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preview-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: #9d174f;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      text-decoration: none;
+    }
+
+    .preview-link:hover {
+      background: #f8dce8;
+    }
+
+    @media (min-width: 1024px) {
+      .preview-link {
+        display: none;
+      }
+    }
+
+    /* Inline Non-Blocking Notice Banner */
+    .app-notice {
+      max-width: 1360px;
+      margin: 12px auto 0;
+      padding: 0 var(--space-6);
+    }
+
+    .app-notice[hidden] {
+      display: none;
+    }
+
+    .app-notice-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .app-notice-inner.is-warning {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-ink);
+    }
+
+    .app-notice-inner.is-error {
+      background: #fff1f4;
+      border-color: #e598b3;
+      color: #8c1242;
+    }
+
+    .app-notice-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Sticky Bottom Action Bar for Mobile & Tablet (<1024px) */
+    .mobile-export-bar {
+      display: none;
+    }
+
+    @media (max-width: 1023px) {
+      .mobile-export-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -4px 16px rgba(24, 25, 38, 0.08);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .mobile-export-bar .btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+    }
+
+    /* Modal warning & scannable tips */
+    .modal-warning {
+      width: 100%;
+      max-width: 920px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .modal-warning[hidden] {
+      display: none;
+    }
+
+    .modal-tips-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #e2dee5;
+      font-size: 13px;
+      line-height: 1.55;
+      text-align: left;
+      max-width: 780px;
+    }
+
+    .modal-tips-list li + li {
+      margin-top: 4px;
     }
 
     /* Preview & Export JPG Modal */
@@ -567,8 +769,12 @@
 
     /* Responsive Adaptations for Smartphone, Tablet, and PC */
     @media (max-width: 1023px) {
+      .app-notice {
+        padding: 0 var(--space-4);
+      }
+
       .workspace {
-        padding: var(--space-4);
+        padding: var(--space-4) var(--space-4) 92px;
         gap: var(--space-4);
       }
 
@@ -586,6 +792,7 @@
 
       .preview-panel {
         order: 3;
+        scroll-margin-top: 16px;
       }
 
       .controls-stack > section[aria-labelledby="heading-caption"] {
@@ -595,11 +802,20 @@
       .app-header {
         padding: var(--space-3) var(--space-4);
       }
+
+      .header-actions {
+        display: none;
+      }
     }
 
     @media (max-width: 767px) {
       .app-header {
+        position: static;
         padding: var(--space-3);
+      }
+
+      .app-notice {
+        padding: 0 var(--space-3);
       }
 
       .app-header-inner {
@@ -612,42 +828,27 @@
       }
 
       .brand-title-group {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        align-items: center;
         gap: var(--space-2);
         min-width: 0;
-        flex: 1 1 calc(100% - 56px);
+        flex: 1 1 100%;
       }
-
 
       .header-sprite-preview {
-        width: 100%;
-        max-width: 220px;
-      }
-
-      .header-actions {
-        width: 100%;
         display: none;
-        grid-template-columns: 1fr;
-        gap: var(--space-2);
-        padding-top: var(--space-2);
-        border-top: 1px solid var(--border);
       }
 
-      .header-actions.is-open {
-        display: grid;
+      .app-title {
+        font-size: 18px;
       }
 
-      .header-actions .btn {
-        width: 100%;
-        min-height: 44px;
-        min-width: 44px;
-        padding: 10px 12px;
-        font-size: 14px;
+      .app-subtitle {
+        font-size: 12px;
       }
 
       .workspace {
-        padding: var(--space-3);
+        padding: var(--space-3) var(--space-3) 92px;
         gap: var(--space-3);
       }
 
@@ -658,7 +859,7 @@
       }
 
       .card {
-        padding: var(--space-3);
+        padding: 16px;
         min-width: 0;
       }
 
@@ -708,24 +909,13 @@
       }
 
       .canvas-stage {
-        padding: var(--space-2);
+        padding: 8px;
       }
 
       .stage-helper-bar {
         flex-direction: column;
         align-items: stretch;
         gap: var(--space-2);
-      }
-
-      .stage-helper-bar > div {
-        width: 100%;
-        display: grid !important;
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .stage-helper-bar .btn {
-        width: 100%;
-        min-height: 44px;
       }
 
       .modal-backdrop {
@@ -773,40 +963,12 @@
       }
     }
 
-    /* Clear visual hierarchy for the editor workspace */
-    :root { --bg: #f6f2f4; --border: #e8dce1; --shadow: 0 4px 18px rgba(51, 25, 38, .045); }
-    ::selection { background: #f7ccdf; color: #351321; }
-    .app-header { box-shadow: 0 2px 12px rgba(55, 28, 42, .04); }
-    .app-title { font-size: 19px; font-weight: 700; }
-    .workspace { gap: 20px; }
-    .card { padding: 20px; }
-    .section-title { font-size: 16px; line-height: 1.55; }
-    .step-badge { width: 26px; height: 26px; margin-right: 9px; }
-    .layout-option { padding: 10px; }
-    .layout-option:focus-visible, a:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
-    .diagram-cell { background: #dfb6c9; }
-    .layout-option.active .diagram-cell { background: #c86291; }
-    .slot-status { overflow-wrap: anywhere; }
-    .form-control::placeholder { color: #746a70; opacity: 1; }
-    .preview-panel { scroll-margin-top: 100px; }
-    .preview-header { margin-bottom: 16px; }
-    .canvas-stage { background: #eee7ea; padding: 16px; }
-    .stage-helper-bar { line-height: 1.6; }
-    .caption-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .preview-link { display: inline-block; color: #9d174f; font-size: 13px; font-weight: 600; margin: 4px 0 12px; text-underline-offset: 3px; }
-    @media (max-width: 767px) {
-      .app-header { position: static; }
-      .brand-title-group { flex-direction: row; flex-basis: 100%; align-items: center; }
-      .header-sprite-preview { display: none; }
-      .app-title { font-size: 16px; }
-      .app-subtitle { font-size: 12px; }
-      .header-actions, .header-actions.is-open { display: grid; grid-template-columns: 1fr 1fr; border: 0; padding-top: 4px; }
-      .header-actions .btn { font-size: 13px; padding: 8px; }
-      .card { padding: 16px; }
-      .canvas-stage { padding: 8px; }
-      .preview-panel { scroll-margin-top: 12px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
 
   </style>
 </head>
@@ -829,6 +991,14 @@
       </nav>
     </div>
   </header>
+
+  <!-- Non-blocking Inline Notice Banner -->
+  <div class="app-notice" id="app-notice" role="status" aria-live="polite" hidden>
+    <div class="app-notice-inner" id="app-notice-inner">
+      <span id="app-notice-text"></span>
+      <div class="app-notice-actions" id="app-notice-actions"></div>
+    </div>
+  </div>
 
   <!-- Main Workspace -->
   <main class="workspace">
@@ -951,7 +1121,7 @@
         <h2 class="section-title" id="heading-stage" style="margin: 0;">
           ภาพตัวอย่างขณะแก้ไข (โลโก้ ส่วนหัว และส่วนท้ายคงเดิม)
         </h2>
-        <span class="preview-meta">ขนาดมาตรฐาน 1522 × 1272 px</span>
+        <span class="preview-meta">ขนาดภาพ 1522 × 1272 px</span>
       </div>
 
       <div class="canvas-stage">
@@ -959,11 +1129,17 @@
           <canvas id="editor-canvas" width="1522" height="1272" aria-label="พื้นที่แสดงตัวอย่างภาพนำเสนอผลการดำเนินงาน"></canvas>
         </div>
         <div class="stage-helper-bar">
-          <span>คำแนะนำ: คลิกที่ช่องว่างบนภาพเพื่อเลือกรูป หรือคลิกลากที่รูปภาพเพื่อเลื่อนจัดตำแหน่ง</span>
+          <span>คำแนะนำ: คลิกหรือลากไฟล์รูปมาวางในช่องว่างเพื่ออัปโหลด และคลิกลากบนรูปภาพเพื่อเลื่อนจัดตำแหน่ง</span>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Sticky Bottom Action Bar for Mobile & Tablet -->
+  <div class="mobile-export-bar" aria-label="ปุ่มดูตัวอย่างและบันทึกภาพ">
+    <button type="button" class="btn btn-secondary" id="btn-mobile-preview">ดูภาพตัวอย่างขนาดจริง</button>
+    <button type="button" class="btn btn-primary" id="btn-mobile-export">บันทึกไฟล์ JPG</button>
+  </div>
 
   <!-- Full-Resolution JPG Preview Modal -->
   <div class="modal-backdrop" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -975,8 +1151,12 @@
         <button type="button" class="btn btn-secondary btn-sm" id="btn-close-modal">ปิดหน้าต่าง</button>
       </div>
       <div class="modal-body">
-        <img id="preview-jpg-img" alt="ตัวอย่างภาพนำเสนอผลการดำเนินงาน JPG">
-        <p class="modal-caption-tip" id="modal-export-status" role="status">ตรวจสอบความถูกต้องของรูปภาพและข้อความ • <strong>บน Smartphone / Tablet:</strong> กดปุ่มด้านล่างแล้วเลือก <strong>"บันทึกรูปภาพ" (Save Image)</strong> หรือ<strong>แตะค้างที่รูปภาพด้านบนแล้วเลือก "บันทึกรูปภาพลงใน Gallery / แอปรูปภาพ"</strong> • <strong>บน PC:</strong> คลิกขวาที่ภาพแล้วเลือก "บันทึกรูปภาพเป็น..." (Save image as...)</p>
+        <div class="modal-warning" id="modal-warning" role="alert" hidden></div>
+        <img id="preview-jpg-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="ตัวอย่างภาพนำเสนอผลการดำเนินงาน JPG">
+        <ul class="modal-tips-list" id="modal-export-status" role="status">
+          <li><strong>บน Smartphone / Tablet:</strong> กดปุ่ม <strong>"บันทึกไฟล์ JPG"</strong> ด้านล่างแล้วเลือก "บันทึกรูปภาพ" หรือ<strong>แตะค้างที่ภาพด้านบน</strong>เพื่อบันทึกลงแกลเลอรี</li>
+          <li><strong>บน PC:</strong> กดปุ่ม <strong>"บันทึกไฟล์ JPG"</strong> ด้านล่าง หรือคลิกขวาที่ภาพแล้วเลือก "บันทึกรูปภาพเป็น..." (Save image as...)</li>
+        </ul>
       </div>
       <div class="modal-footer">
         <span style="font-size: 13px; color: var(--muted);">รูปแบบไฟล์: JPEG (.jpg) ความละเอียดสูง 95%</span>
@@ -1017,8 +1197,10 @@
         dateText: '',
         consentText: '*ได้รับการยินยอมให้เผยแพร่ประชาสัมพันธ์',
         fontScale: (22 * 4 / 3) / 29,
-        fontPoints: { normal: 22, overlay: 46 }
+        fontPoints: { normal: 22, overlay: 36 }
       };
+      const DEFAULT_CONSENT = '*ได้รับการยินยอมให้เผยแพร่ประชาสัมพันธ์';
+      const DRAFT_KEY = 'htdc-info-draft-v1';
 
       // DOM elements
       const spriteImg = document.getElementById('brand-sprite-img');
@@ -1058,6 +1240,85 @@
       const previewModal = document.getElementById('preview-modal');
       const previewJpgImg = document.getElementById('preview-jpg-img');
       const btnModalDownload = document.getElementById('btn-modal-download');
+      const modalWarning = document.getElementById('modal-warning');
+      const appNotice = document.getElementById('app-notice');
+      const appNoticeInner = document.getElementById('app-notice-inner');
+      const appNoticeText = document.getElementById('app-notice-text');
+      const appNoticeActions = document.getElementById('app-notice-actions');
+      const canvasWrapper = document.querySelector('.canvas-wrapper');
+
+      let noticeTimer = null;
+      function hideNotice() {
+        if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
+        appNotice.hidden = true;
+        appNoticeActions.innerHTML = '';
+      }
+
+      function showNotice(message, type, actions, autoHideMs) {
+        if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
+        appNoticeText.textContent = message;
+        appNoticeInner.className = 'app-notice-inner' + (type ? ' is-' + type : '');
+        appNoticeActions.innerHTML = '';
+        (actions || []).forEach(({ label, primary, onClick }) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-sm ' + (primary ? 'btn-primary' : 'btn-secondary');
+          btn.textContent = label;
+          btn.addEventListener('click', () => {
+            onClick();
+          });
+          appNoticeActions.appendChild(btn);
+        });
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'btn btn-sm btn-secondary';
+        closeBtn.textContent = 'ปิด';
+        closeBtn.addEventListener('click', hideNotice);
+        appNoticeActions.appendChild(closeBtn);
+        appNotice.hidden = false;
+        if (autoHideMs) {
+          noticeTimer = setTimeout(hideNotice, autoHideMs);
+        }
+      }
+
+      function saveDraft() {
+        try {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify({
+            layout: state.layout,
+            headline: state.headline,
+            body: state.body,
+            dateText: state.dateText,
+            consentText: state.consentText,
+            fontPoints: state.fontPoints
+          }));
+        } catch (e) { /* Ignore storage quota / private mode errors */ }
+      }
+
+      function getEmptySlotCount() {
+        const rects = getSlotRects(state.layout);
+        return rects.reduce((count, _, idx) => count + (state.slots[idx].img ? 0 : 1), 0);
+      }
+
+      function loadImageFileToSlot(file, slotIdx) {
+        if (!file || !file.type || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const slot = state.slots[slotIdx];
+            slot.img = img;
+            slot.name = file.name;
+            slot.scale = 1;
+            slot.offsetX = 0;
+            slot.offsetY = 0;
+            hideNotice();
+            renderSlotControls();
+            drawCanvas(false);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
 
       // Compute slot rectangles based on selected layout (1, 2, or 3)
       function getSlotRects(layoutNum) {
@@ -1105,7 +1366,26 @@
 
           const statusSpan = document.createElement('span');
           statusSpan.className = 'slot-status';
-          statusSpan.textContent = slot.img ? slot.name : 'ยังไม่ได้เลือกภาพ';
+          const orientHint = rect.w >= rect.h ? 'แนะนำแนวนอน' : 'แนะนำแนวตั้ง';
+          statusSpan.textContent = slot.img ? slot.name : 'ยังไม่ได้เลือกภาพ (' + orientHint + ')';
+
+          item.addEventListener('dragover', (evt) => {
+            evt.preventDefault();
+            item.classList.add('is-dragover');
+          });
+          item.addEventListener('dragleave', () => {
+            item.classList.remove('is-dragover');
+          });
+          item.addEventListener('drop', (evt) => {
+            evt.preventDefault();
+            item.classList.remove('is-dragover');
+            const files = Array.from((evt.dataTransfer && evt.dataTransfer.files) || []).filter(f => f.type.startsWith('image/'));
+            if (!files.length) return;
+            files.forEach((f, offset) => {
+              const targetIdx = idx + offset;
+              if (targetIdx < rects.length) loadImageFileToSlot(f, targetIdx);
+            });
+          });
 
           header.appendChild(titleSpan);
           header.appendChild(statusSpan);
@@ -1418,7 +1698,7 @@
               ctx.strokeStyle = '#6bb8d6';
               ctx.lineWidth = 3;
               ctx.setLineDash([10, 8]);
-              ctx.strokeRect(rect.x + 16, rect.y + 16, rect.w - 32, rect.h - 32);
+              ctx.strokeRect(rect.x + 18, rect.y + 18, rect.w - 36, rect.h - 60);
               ctx.setLineDash([]);
               const cx = rect.x + rect.w / 2;
               const cy = rect.y + rect.h / 2;
@@ -1603,7 +1883,7 @@
               ctx.strokeStyle = '#6bb8d6';
               ctx.lineWidth = 3;
               ctx.setLineDash([10, 8]);
-              ctx.strokeRect(rect.x + 16, rect.y + 16, rect.w - 32, rect.h - 32);
+              ctx.strokeRect(rect.x + 18, rect.y + 18, rect.w - 36, rect.h - 60);
               ctx.setLineDash([]);
 
               // Camera / Image Icon + Empty state prompt
@@ -1788,29 +2068,34 @@
         ctx.restore();
       }
 
-      // Layout radio buttons
+      // Apply selected layout (shared by click handler and draft restoration)
       const layoutButtons = document.querySelectorAll('.layout-option');
+      function applyLayout(selected, skipSave) {
+        state.fontPoints[state.layout === 4 ? 'overlay' : 'normal'] = Number(inputFontsize.value);
+        state.layout = selected;
+        CANVAS_W = (selected === 2 || selected === 4) ? 1920 : 1522;
+        CANVAS_H = (selected === 2 || selected === 4) ? 1080 : 1272;
+        canvas.width = CANVAS_W;
+        canvas.height = CANVAS_H;
+        canvasWrapper.style.aspectRatio = CANVAS_W + ' / ' + CANVAS_H;
+        document.querySelector('.preview-meta').textContent = 'ขนาดภาพ ' + CANVAS_W + ' × ' + CANVAS_H + ' px';
+        document.getElementById('modal-title').textContent = 'ตัวอย่างภาพพร้อมส่งออก (ไฟล์ JPG ขนาด ' + CANVAS_W + ' × ' + CANVAS_H + ' px)';
+        inputFontsize.value = state.fontPoints[selected === 4 ? 'overlay' : 'normal'];
+        state.fontScale = (Number(inputFontsize.value) * 4 / 3) / 29;
+        fontsizeLabel.textContent = inputFontsize.value + ' pt';
+        layoutButtons.forEach((b) => {
+          const active = Number(b.getAttribute('data-layout')) === selected;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-checked', active ? 'true' : 'false');
+        });
+        renderSlotControls();
+        drawCanvas(false);
+        if (!skipSave) saveDraft();
+      }
+
       layoutButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const selected = Number(btn.getAttribute('data-layout'));
-          state.fontPoints[state.layout === 4 ? 'overlay' : 'normal'] = Number(inputFontsize.value);
-          state.layout = selected;
-          CANVAS_W = (selected === 2 || selected === 4) ? 1920 : 1522;
-          CANVAS_H = (selected === 2 || selected === 4) ? 1080 : 1272;
-          canvas.width = CANVAS_W; canvas.height = CANVAS_H;
-          document.querySelector('.canvas-wrapper').style.aspectRatio = CANVAS_W + ' / ' + CANVAS_H;
-          document.querySelector('.preview-meta').textContent = 'ขนาดภาพ ' + CANVAS_W + ' × ' + CANVAS_H + ' px';
-          document.getElementById('modal-title').textContent = 'ตัวอย่างภาพพร้อมส่งออก (ไฟล์ JPG ขนาด ' + CANVAS_W + ' × ' + CANVAS_H + ' px)';
-          inputFontsize.value = state.fontPoints[selected === 4 ? 'overlay' : 'normal'];
-          state.fontScale = (Number(inputFontsize.value) * 4 / 3) / 29;
-          fontsizeLabel.textContent = inputFontsize.value + ' pt';
-          layoutButtons.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-checked', active ? 'true' : 'false');
-          });
-          renderSlotControls();
-          drawCanvas(false);
+          applyLayout(Number(btn.getAttribute('data-layout')), false);
         });
       });
 
@@ -1818,23 +2103,32 @@
       filePicker.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+        loadImageFileToSlot(file, state.activeUploadSlot);
+      });
 
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          const img = new Image();
-          img.onload = function () {
-            const slot = state.slots[state.activeUploadSlot];
-            slot.img = img;
-            slot.name = file.name;
-            slot.scale = 1;
-            slot.offsetX = 0;
-            slot.offsetY = 0;
-            renderSlotControls();
-            drawCanvas(false);
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
+      // Drag-and-drop image upload directly onto the canvas
+      canvasWrapper.addEventListener('dragover', (evt) => {
+        evt.preventDefault();
+        canvasWrapper.classList.add('is-dragover');
+      });
+      canvasWrapper.addEventListener('dragleave', () => {
+        canvasWrapper.classList.remove('is-dragover');
+      });
+      canvasWrapper.addEventListener('drop', (evt) => {
+        evt.preventDefault();
+        canvasWrapper.classList.remove('is-dragover');
+        const files = Array.from((evt.dataTransfer && evt.dataTransfer.files) || []).filter(f => f.type.startsWith('image/'));
+        if (!files.length) return;
+        const pt = getCanvasPoint(evt);
+        const rects = getSlotRects(state.layout);
+        let startIdx = rects.findIndex(
+          (r) => pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h
+        );
+        if (startIdx === -1) startIdx = 0;
+        files.forEach((f, offset) => {
+          const targetIdx = startIdx + offset;
+          if (targetIdx < rects.length) loadImageFileToSlot(f, targetIdx);
+        });
       });
 
       // Interactive drag-to-pan or click-to-upload directly on the canvas
@@ -1850,12 +2144,16 @@
         };
       }
 
-      canvas.addEventListener('pointerdown', (evt) => {
-        const pt = getCanvasPoint(evt);
+      function hitTestSlot(pt) {
         const rects = getSlotRects(state.layout);
-        const hitIdx = rects.findIndex(
+        return rects.findIndex(
           (r) => pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h
         );
+      }
+
+      canvas.addEventListener('pointerdown', (evt) => {
+        const pt = getCanvasPoint(evt);
+        const hitIdx = hitTestSlot(pt);
         if (hitIdx === -1) return;
 
         const slot = state.slots[hitIdx];
@@ -1867,6 +2165,7 @@
         }
 
         canvas.setPointerCapture(evt.pointerId);
+        canvas.style.cursor = 'grabbing';
         dragState = {
           slotIdx: hitIdx,
           startX: pt.x,
@@ -1877,47 +2176,64 @@
       });
 
       canvas.addEventListener('pointermove', (evt) => {
-        if (!dragState) return;
         const pt = getCanvasPoint(evt);
+        if (!dragState) {
+          const hitIdx = hitTestSlot(pt);
+          if (hitIdx === -1) {
+            canvas.style.cursor = 'default';
+          } else {
+            canvas.style.cursor = state.slots[hitIdx].img ? 'grab' : 'pointer';
+          }
+          return;
+        }
         const slot = state.slots[dragState.slotIdx];
         slot.offsetX = dragState.origOffsetX + (pt.x - dragState.startX);
         slot.offsetY = dragState.origOffsetY + (pt.y - dragState.startY);
         drawCanvas(false);
       });
 
-      canvas.addEventListener('pointerup', () => {
+      canvas.addEventListener('pointerup', (evt) => {
         dragState = null;
+        const hitIdx = hitTestSlot(getCanvasPoint(evt));
+        canvas.style.cursor = hitIdx === -1 ? 'default' : (state.slots[hitIdx].img ? 'grab' : 'pointer');
       });
 
       canvas.addEventListener('pointercancel', () => {
         dragState = null;
+        canvas.style.cursor = 'default';
       });
 
-      // Text inputs live update
+      // Text inputs live update + auto-save draft
       inputHeadline.addEventListener('input', () => {
         state.headline = inputHeadline.value;
+        saveDraft();
         drawCanvas(false);
       });
 
       inputBody.addEventListener('input', () => {
         state.body = inputBody.value;
+        saveDraft();
         drawCanvas(false);
       });
 
       inputDate.addEventListener('input', () => {
         state.dateText = inputDate.value;
+        saveDraft();
         drawCanvas(false);
       });
 
       inputConsent.addEventListener('input', () => {
         state.consentText = inputConsent.value;
+        saveDraft();
         drawCanvas(false);
       });
 
       inputFontsize.addEventListener('input', () => {
         const points = Number(inputFontsize.value);
+        state.fontPoints[state.layout === 4 ? 'overlay' : 'normal'] = points;
         state.fontScale = (points * 4 / 3) / 29;
         fontsizeLabel.textContent = points + ' pt';
+        saveDraft();
         drawCanvas(false);
       });
 
@@ -1928,27 +2244,61 @@
         inputBody.value =
           'เพื่อพิจารณาคุณสมบัติของผู้ขอรับการคัดเลือกเป็นครอบครัวอุปการะ ตรวจสอบข้อเท็จจริงและข้อมูลที่เกี่ยวข้อง\nตลอดจนพิจารณาวงเงินค่าตอบแทนให้เป็นไปตามหลักเกณฑ์ที่กำหนด เพื่อให้การดำเนินงานด้านการคุ้มครองคนไร้ที่พึ่ง\nเป็นไปอย่างเหมาะสม มีประสิทธิภาพ และเกิดประโยชน์สูงสุดแก่ผู้ใช้บริการ';
         inputDate.value = 'วันที่ 18 พฤศจิกายน 2569';
-        inputConsent.value = '*ได้รับการยินยอมให้เผยแพร่ประชาสัมพันธ์';
+        inputConsent.value = DEFAULT_CONSENT;
 
         state.headline = inputHeadline.value;
         state.body = inputBody.value;
         state.dateText = inputDate.value;
         state.consentText = inputConsent.value;
+        hideNotice();
+        saveDraft();
         drawCanvas(false);
       });
 
-      // Clear caption and overlay text fields
+      // Clear caption and date fields safely (preserves consent notice + offers Undo)
       document.getElementById('btn-clear-text').addEventListener('click', () => {
+        const prev = {
+          headline: state.headline,
+          body: state.body,
+          dateText: state.dateText,
+          consentText: state.consentText
+        };
+        const hadText = Boolean(prev.headline.trim() || prev.body.trim() || prev.dateText.trim());
         inputHeadline.value = '';
         inputBody.value = '';
         inputDate.value = '';
-        inputConsent.value = '';
+        if (!inputConsent.value.trim()) {
+          inputConsent.value = DEFAULT_CONSENT;
+        }
 
         state.headline = '';
         state.body = '';
         state.dateText = '';
-        state.consentText = '';
+        state.consentText = inputConsent.value;
+        saveDraft();
         drawCanvas(false);
+
+        if (hadText) {
+          showNotice('ล้างหัวข้อ รายละเอียด และวันที่แล้ว (คงข้อความยินยอมเผยแพร่ไว้ตามเดิม)', '', [
+            {
+              label: 'เลิกทำ (Undo)',
+              primary: true,
+              onClick: () => {
+                inputHeadline.value = prev.headline;
+                inputBody.value = prev.body;
+                inputDate.value = prev.dateText;
+                inputConsent.value = prev.consentText;
+                state.headline = prev.headline;
+                state.body = prev.body;
+                state.dateText = prev.dateText;
+                state.consentText = prev.consentText;
+                saveDraft();
+                drawCanvas(false);
+                hideNotice();
+              }
+            }
+          ], 10000);
+        }
       });
 
       // Generate clean export JPG Data URL
@@ -1987,7 +2337,14 @@
         if (!previewModal.classList.contains('open')) previousFocus = document.activeElement;
         let jpgUrl;
         try { jpgUrl = generateJpgDataUrl(); }
-        catch (error) { alert(error.message); return; }
+        catch (error) { showNotice(error.message, 'error', [], 6000); return; }
+        const emptyCount = getEmptySlotCount();
+        if (emptyCount > 0) {
+          modalWarning.textContent = 'คำเตือน: ยังไม่ได้เลือกรูปภาพ ' + emptyCount + ' ช่อง — ภาพที่ส่งออกจะแสดงเป็นพื้นสีว่างในช่องดังกล่าว';
+          modalWarning.hidden = false;
+        } else {
+          modalWarning.hidden = true;
+        }
         previewJpgImg.src = jpgUrl;
         previewModal.classList.add('open');
         document.getElementById('btn-close-modal').focus();
@@ -2021,7 +2378,26 @@
       }
 
       // Trigger standard Blob JPG download or Mobile/Tablet Save-to-Gallery Share Sheet
-      async function downloadJpgNow() {
+      async function downloadJpgNow(forceExport) {
+        const emptyCount = getEmptySlotCount();
+        if (emptyCount > 0 && forceExport !== true) {
+          showNotice(
+            'ยังไม่ได้เลือกรูปภาพครบทุกช่อง (ว่าง ' + emptyCount + ' ช่อง) ต้องการส่งออกไฟล์ JPG ต่อหรือไม่?',
+            'warning',
+            [
+              {
+                label: 'ส่งออกไฟล์ JPG ต่อ',
+                primary: true,
+                onClick: () => {
+                  hideNotice();
+                  downloadJpgNow(true);
+                }
+              }
+            ]
+          );
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
         const fileName = 'ข่าวประชาสัมพันธ์-ผลการดำเนินงาน.jpg';
         try {
           const jpgUrl = generateJpgDataUrl();
@@ -2059,21 +2435,46 @@
           setTimeout(() => {
             if (link.parentNode) link.parentNode.removeChild(link);
           }, 250);
+          showNotice('สร้างและดาวน์โหลดไฟล์ ' + fileName + ' เรียบร้อยแล้ว', '', [], 4000);
         } catch (err) {
-          alert(err.message || 'ไม่สามารถบันทึกไฟล์ JPG ได้ กรุณาลองใหม่อีกครั้ง');
+          showNotice(err.message || 'ไม่สามารถบันทึกไฟล์ JPG ได้ กรุณาลองใหม่อีกครั้ง', 'error', [], 6000);
         }
       }
 
-
       document.getElementById('btn-stage-preview').addEventListener('click', openPreviewModal);
-      document.getElementById('btn-stage-export').addEventListener('click', downloadJpgNow);
-      btnModalDownload.addEventListener('click', downloadJpgNow);
+      document.getElementById('btn-stage-export').addEventListener('click', () => downloadJpgNow(false));
+      document.getElementById('btn-mobile-preview').addEventListener('click', openPreviewModal);
+      document.getElementById('btn-mobile-export').addEventListener('click', () => downloadJpgNow(false));
+      btnModalDownload.addEventListener('click', () => downloadJpgNow(true));
 
       document.getElementById('btn-close-modal').addEventListener('click', closePreviewModal);
       document.getElementById('btn-modal-back').addEventListener('click', closePreviewModal);
       previewModal.addEventListener('click', (e) => {
         if (e.target === previewModal) closePreviewModal();
       });
+
+      // Restore draft from localStorage if available
+      function restoreDraft() {
+        try {
+          const raw = localStorage.getItem(DRAFT_KEY);
+          if (!raw) return;
+          const draft = JSON.parse(raw);
+          if (typeof draft.headline === 'string') { state.headline = draft.headline; inputHeadline.value = draft.headline; }
+          if (typeof draft.body === 'string') { state.body = draft.body; inputBody.value = draft.body; }
+          if (typeof draft.dateText === 'string') { state.dateText = draft.dateText; inputDate.value = draft.dateText; }
+          if (typeof draft.consentText === 'string') { state.consentText = draft.consentText; inputConsent.value = draft.consentText; }
+          if (draft.fontPoints && typeof draft.fontPoints === 'object') {
+            if (Number.isFinite(draft.fontPoints.normal)) state.fontPoints.normal = draft.fontPoints.normal;
+            if (Number.isFinite(draft.fontPoints.overlay)) state.fontPoints.overlay = draft.fontPoints.overlay;
+          }
+          if ([1, 2, 3, 4].includes(draft.layout)) {
+            applyLayout(draft.layout, true);
+            return;
+          }
+        } catch (e) { /* Ignore corrupted draft */ }
+        renderSlotControls();
+        drawCanvas(false);
+      }
 
       // Initial render when sprite image finishes loading
       spriteImg.addEventListener('load', () => {
@@ -2086,8 +2487,7 @@
         });
       }
 
-      renderSlotControls();
-      drawCanvas(false);
+      restoreDraft();
     })();
   </script>
 </body>
